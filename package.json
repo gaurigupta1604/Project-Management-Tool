@@ -1,0 +1,21 @@
+{
+  "name": "projmanagement",
+  "version": "1.0.0",
+  "description": "a project management application",
+  "keywords": [
+    "backend",
+    "API",
+    "API",
+    "creation"
+  ],
+  "license": "ISC",
+  "author": "Gauri",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "dev": "node index.js"
+  },
+  "devDependencies": {
+    "prettier": "3.7.4"
+  }
+}
