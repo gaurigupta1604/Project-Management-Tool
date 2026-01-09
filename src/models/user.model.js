@@ -3,6 +3,7 @@ import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import crypto from "crypto";
 const userSchema = new Schema(
+
     {
         username: {
             type: String,
@@ -62,13 +63,16 @@ const userSchema = new Schema(
     },
     { timestamps: true }
 );
+
+
+
 userSchema.pre("save", async function (next) {
     //if password is not modified, move to next middleware
     if (!this.isModified("password")) return;
     this.password=await bcrypt.hash(this.password, 10);
 });
 
-userSchema.methods.isPasswordMatched = async function (password) {
+userSchema.methods.isPasswordValid = async function (password) {
     return await bcrypt.compare(password, this.password);
 };    
 userSchema.methods.generateAccessToken = function () {
